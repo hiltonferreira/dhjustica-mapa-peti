@@ -719,10 +719,7 @@ const totPact   = features.reduce((s,f) => s + (f.pactuadas||0), 0);
 const totDecl   = features.reduce((s,f) => s + (f.declaradas||0), 0);
 const taxa      = totPact > 0 ? Math.round(totDecl/totPact*100) : 0;
 
-document.getElementById('kpiAdesao').textContent    = comAdesao + '/52';
-document.getElementById('kpiPactuadas').textContent = totPact.toLocaleString('pt-BR');
-document.getElementById('kpiDeclaradas').textContent= totDecl.toLocaleString('pt-BR');
-document.getElementById('kpiTaxa').textContent      = taxa + '%';
+// KPIs serão atualizados em DOMContentLoaded
 
 // ═══════════════════════════════════════════════
 // CORES E LEGENDAS POR MODO
@@ -936,7 +933,7 @@ function renderizarTabela() {
       ? '<div class="num-bar"><span>' + p.pactuadas + '</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.round(p.pactuadas/maxPact*100) + '%;background:#1565C0"></div></div></div>'
       : '<span style="color:#90A4AE">0</span>';
     // data-mun permite identificar a linha pelo nome do município
-    return '<tr data-mun="' + nome + '" onclick="destacarMunicipio('' + nome.replace(/'/g,"\'") + '', this)">' +
+    return '<tr data-mun="' + nome + '" onclick="destacarMunicipio(this.dataset.mun, this)">' +
       '<td><strong>' + nome + '</strong></td>' +
       '<td><span class="chip ' + (p.adesao==='Sim'?'sim':'nao') + '">' + (p.adesao==='Sim'?'✓ Sim':'✗ Não') + '</span></td>' +
       '<td>' + bar + '</td>' +
@@ -1008,6 +1005,12 @@ function destacarMunicipio(nome, trEl) {
 // INICIAR
 // ═══════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded', function() {
+  // Atualizar KPIs
+  document.getElementById('kpiAdesao').textContent     = comAdesao + '/52';
+  document.getElementById('kpiPactuadas').textContent  = totPact.toLocaleString('pt-BR');
+  document.getElementById('kpiDeclaradas').textContent = totDecl.toLocaleString('pt-BR');
+  document.getElementById('kpiTaxa').textContent       = taxa + '%';
+
   initMap();
 
   // Animar barras de aprovação e evasão após 600ms
