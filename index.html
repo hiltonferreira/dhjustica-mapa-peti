@@ -372,6 +372,55 @@ footer strong{color:rgba(255,255,255,0.8)}
 @media(max-width:420px){
   .ind-g4,.ind-g3,.ind-g2 { grid-template-columns: 1fr; }
 }
+
+/* MEIA-ROSCA (DONUT) */
+.donut-wrap {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.donut-legend {
+  display: flex; gap: 18px; justify-content: center;
+  margin-top: 6px;
+}
+.donut-legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #546E7A; font-weight: 500;
+}
+.donut-legend-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* GRÁFICO DE BARRAS VERTICAIS */
+.vbar-chart {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 8px; height: 190px; padding: 10px 2px 0;
+}
+.vbar-col {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1; height: 100%; justify-content: flex-end; min-width: 0;
+}
+.vbar-val {
+  font-size: 11px; font-weight: 700; color: #263238; margin-bottom: 5px;
+}
+.vbar-track {
+  width: 100%; max-width: 36px; height: 130px;
+  background: #ECEFF1; border-radius: 6px 6px 2px 2px;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.vbar-fill {
+  width: 100%; height: 0%;
+  border-radius: 6px 6px 0 0;
+  transition: height 1.2s cubic-bezier(.4,0,.2,1);
+}
+.vbar-label {
+  font-size: 9.5px; color: #78909C; margin-top: 7px;
+  text-align: center; font-weight: 600; max-width: 68px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media(max-width:680px){
+  .vbar-chart { height: 160px; }
+  .vbar-track { height: 100px; }
+}
 </style>
 </head>
 <body>
@@ -638,6 +687,36 @@ footer strong{color:rgba(255,255,255,0.8)}
       </div>
 
     </div><!-- /ind-g4 -->
+
+    <!-- NOVOS GRÁFICOS: meia-rosca + barras verticais -->
+    <div class="ind-g2" style="margin-bottom:20px">
+
+      <!-- Meia-rosca: Adesão ao Programa ETI -->
+      <div class="ind-card" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
+        <div class="ind-card-title">Adesão ao Programa ETI — Ciclo 2024/25</div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 200 118" width="100%" style="max-width:260px">
+            <path d="M20,100 A80,80 0 0 1 180,100" fill="none" stroke="#ECEFF1" stroke-width="18" stroke-linecap="round"/>
+            <path id="donutArcFill" d="M20,100 A80,80 0 0 1 180,100" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/>
+            <text id="donutPct" x="100" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="#1B5E20" font-family="Sora,sans-serif">—</text>
+            <text id="donutSub" x="100" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#546E7A" font-family="Sora,sans-serif">—</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="donut-legend-item"><div class="donut-legend-dot" style="background:#2E7D32"></div>Com adesão</div>
+            <div class="donut-legend-item"><div class="donut-legend-dot" style="background:#ECEFF1;border:1px solid #CFD8DC"></div>Sem adesão</div>
+          </div>
+        </div>
+        <div class="source-tag" style="color:#90A4AE">Fonte: Dados do Programa ETI · Ciclo 2024/25</div>
+      </div>
+
+      <!-- Barras verticais: Top municípios por matrículas pactuadas -->
+      <div class="ind-card" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
+        <div class="ind-card-title">Top 6 Municípios — Matrículas Pactuadas ETI</div>
+        <div class="vbar-chart" id="vbarTop"></div>
+        <div class="source-tag" style="color:#90A4AE">Fonte: Dados do Programa ETI · Ciclo 2024/25</div>
+      </div>
+
+    </div><!-- /gráficos meia-rosca + barras -->
 
     <!-- TABELA -->
     <div class="tabela-wrap" style="padding:0;margin-bottom:24px">
@@ -1004,6 +1083,60 @@ function destacarMunicipio(nome, trEl) {
 // ═══════════════════════════════════════════════
 // INICIAR
 // ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+// GRÁFICO DE MEIA-ROSCA — Adesão ao Programa ETI
+// ═══════════════════════════════════════════════
+function renderizarDonutAdesao() {
+  const arc  = document.getElementById('donutArcFill');
+  const pctEl = document.getElementById('donutPct');
+  const subEl = document.getElementById('donutSub');
+  if (!arc || !pctEl || !subEl) return;
+
+  const pct  = comAdesao / 52;
+  const r    = 80;
+  const circ = Math.PI * r; // comprimento do semicírculo
+
+  arc.setAttribute('stroke-dasharray', circ.toFixed(2));
+  arc.setAttribute('stroke-dashoffset', circ.toFixed(2)); // começa "vazio"
+
+  pctEl.textContent = Math.round(pct * 100) + '%';
+  subEl.textContent = comAdesao + ' de 52 municípios';
+
+  setTimeout(function() {
+    arc.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1)';
+    arc.setAttribute('stroke-dashoffset', (circ * (1 - pct)).toFixed(2));
+  }, 500);
+}
+
+// ═══════════════════════════════════════════════
+// GRÁFICO DE BARRAS VERTICAIS — Top municípios
+// ═══════════════════════════════════════════════
+function renderizarBarrasTop() {
+  const cont = document.getElementById('vbarTop');
+  if (!cont) return;
+
+  const cores = ['#1B5E20', '#2E7D32', '#43A047', '#66BB6A', '#81C784', '#A5D6A7'];
+  const top6  = [...features].sort(function(a, b) {
+    return (b.pactuadas || 0) - (a.pactuadas || 0);
+  }).slice(0, 6);
+
+  cont.innerHTML = top6.map(function(p, i) {
+    const nome = p.nome || p.name || '';
+    const pct  = maxPact > 0 ? Math.round((p.pactuadas || 0) / maxPact * 100) : 0;
+    return '<div class="vbar-col">' +
+      '<div class="vbar-val">' + (p.pactuadas || 0).toLocaleString('pt-BR') + '</div>' +
+      '<div class="vbar-track"><div class="vbar-fill" data-h="' + pct + '" style="height:0%;background:' + cores[i] + '"></div></div>' +
+      '<div class="vbar-label" title="' + nome + '">' + nome + '</div>' +
+    '</div>';
+  }).join('');
+
+  setTimeout(function() {
+    cont.querySelectorAll('.vbar-fill').forEach(function(el) {
+      el.style.height = el.getAttribute('data-h') + '%';
+    });
+  }, 500);
+}
+
 window.addEventListener('DOMContentLoaded', function() {
   // Atualizar KPIs
   document.getElementById('kpiAdesao').textContent     = comAdesao + '/52';
@@ -1012,6 +1145,8 @@ window.addEventListener('DOMContentLoaded', function() {
   document.getElementById('kpiTaxa').textContent       = taxa + '%';
 
   initMap();
+  renderizarDonutAdesao();
+  renderizarBarrasTop();
 
   // Animar barras de aprovação e evasão após 600ms
   setTimeout(function() {
