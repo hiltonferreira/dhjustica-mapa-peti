@@ -70,23 +70,27 @@ body{font-family:'Sora',sans-serif;background:#F4F6F4;color:#263238}
 /* MAPA */
 /* LAYOUT PRINCIPAL — mapa + indicadores lado a lado */
 .main-layout {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 20px auto 0;
   padding: 0 20px;
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 460px;
   grid-template-rows: auto auto;
   gap: 14px;
 }
 .main-layout .mapa-col {
   grid-column: 1;
   grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .main-layout .kpis-col {
   grid-column: 2;
   grid-row: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
   gap: 14px;
 }
 .main-layout .bottom-row {
@@ -96,7 +100,9 @@ body{font-family:'Sora',sans-serif;background:#F4F6F4;color:#263238}
 
 /* mapa */
 #map {
-  height: 520px;
+  height: 100%;
+  min-height: 520px;
+  flex: 1;
   border-radius: 14px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.12);
   border: 1px solid rgba(0,0,0,0.06);
@@ -181,7 +187,7 @@ footer strong{color:rgba(255,255,255,0.8)}
   .mapa-header{padding:18px 16px 16px}
   #map{height:380px}
   .main-layout { grid-template-columns: 1fr; padding: 0 12px; }
-  .main-layout .kpis-col { grid-column: 1; grid-row: 2; flex-direction: row; flex-wrap: wrap; }
+  .main-layout .kpis-col { grid-column: 1; grid-row: 2; grid-template-columns: 1fr 1fr; }
   .main-layout .bottom-row { grid-column: 1; grid-row: 3; }
   .controles-bar,.legenda-bar{padding:8px 12px}
   .tabela-wrap{padding:0 12px}
@@ -371,6 +377,7 @@ footer strong{color:rgba(255,255,255,0.8)}
 }
 @media(max-width:420px){
   .ind-g4,.ind-g3,.ind-g2 { grid-template-columns: 1fr; }
+  .main-layout .kpis-col { grid-template-columns: 1fr; }
 }
 
 /* MEIA-ROSCA (DONUT) */
@@ -517,176 +524,176 @@ footer strong{color:rgba(255,255,255,0.8)}
       <div class="ind-trend up">↑ Programa ETI</div>
     </div>
 
-  </div><!-- /kpis-col -->
-
-  <!-- LINHA INFERIOR: análise + tabela -->
-  <div class="bottom-row">
-
-    <!-- 4 cards analíticos lado a lado -->
-    <div class="ind-g4" style="margin-bottom:20px">
-
-      <!-- Localização -->
-      <div class="ind-card verde" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
-        <div class="ind-card-title">Escolas por localização — 2025</div>
-        <div class="loc-grid">
-          <div class="loc-row">
-            <div class="loc-dot" style="background:#F9A825"></div>
+  
+        <!-- Localização -->
+    <div class="ind-card verde" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
+      <div class="ind-card-title">Escolas por localização — 2025</div>
+      <div class="loc-grid">
+        <div class="loc-row">
+          <div class="loc-dot" style="background:#F9A825"></div>
             <span class="loc-name">Urbana</span>
-            <div class="loc-bar-track"><div class="loc-bar-fill" style="width:56%;background:#F9A825"></div></div>
+          <div class="loc-bar-track"><div class="loc-bar-fill" style="width:56%;background:#F9A825"></div></div>
             <span class="loc-pct">56,0%</span>
           </div>
-          <div class="loc-row">
-            <div class="loc-dot" style="background:#263238"></div>
+        <div class="loc-row">
+          <div class="loc-dot" style="background:#263238"></div>
             <span class="loc-name">Rural</span>
-            <div class="loc-bar-track"><div class="loc-bar-fill" style="width:35%;background:#263238"></div></div>
+          <div class="loc-bar-track"><div class="loc-bar-fill" style="width:35%;background:#263238"></div></div>
             <span class="loc-pct">35,0%</span>
           </div>
-          <div class="loc-row">
-            <div class="loc-dot" style="background:#C62828"></div>
+        <div class="loc-row">
+          <div class="loc-dot" style="background:#C62828"></div>
             <span class="loc-name">Terra Indígena</span>
-            <div class="loc-bar-track"><div class="loc-bar-fill" style="width:6%;background:#C62828"></div></div>
+          <div class="loc-bar-track"><div class="loc-bar-fill" style="width:6%;background:#C62828"></div></div>
             <span class="loc-pct">6,0%</span>
           </div>
-          <div class="loc-row">
-            <div class="loc-dot" style="background:#2E7D32"></div>
+        <div class="loc-row">
+          <div class="loc-dot" style="background:#2E7D32"></div>
             <span class="loc-name">Assentamento</span>
-            <div class="loc-bar-track"><div class="loc-bar-fill" style="width:2%;background:#2E7D32"></div></div>
+          <div class="loc-bar-track"><div class="loc-bar-fill" style="width:2%;background:#2E7D32"></div></div>
             <span class="loc-pct">2,0%</span>
           </div>
-          <div class="loc-row">
-            <div class="loc-dot" style="background:#90A4AE"></div>
+        <div class="loc-row">
+          <div class="loc-dot" style="background:#90A4AE"></div>
             <span class="loc-name">Ribeirinha</span>
-            <div class="loc-bar-track"><div class="loc-bar-fill" style="width:1%;background:#90A4AE"></div></div>
+          <div class="loc-bar-track"><div class="loc-bar-fill" style="width:1%;background:#90A4AE"></div></div>
             <span class="loc-pct">1,0%</span>
           </div>
         </div>
-        <div class="source-tag">Fonte: Censo Escolar 2025 / INEP</div>
+      <div class="source-tag">Fonte: Censo Escolar 2025 / INEP</div>
       </div>
 
-      <!-- Taxa de Aprovação -->
-      <div class="ind-card azul" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
-        <div class="ind-card-title">Taxa de Aprovação — 2024</div>
-        <div class="etapa-row">
+    <!-- Taxa de Aprovação -->
+    <div class="ind-card azul" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
+      <div class="ind-card-title">Taxa de Aprovação — 2024</div>
+      <div class="etapa-row">
           <span class="etapa-label">Anos Iniciais</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-aprov-ai" style="width:0%;background:#2E7D32"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-aprov-ai" style="width:0%;background:#2E7D32"></div>
             </div>
           </div>
           <span class="etapa-val" style="color:#2E7D32">97,2%</span>
         </div>
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label">Anos Finais</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-aprov-af" style="width:0%;background:#1565C0"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-aprov-af" style="width:0%;background:#1565C0"></div>
             </div>
           </div>
           <span class="etapa-val" style="color:#1565C0">95,1%</span>
         </div>
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label">Ens. Médio</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-aprov-em" style="width:0%;background:#6A1B9A"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-aprov-em" style="width:0%;background:#6A1B9A"></div>
             </div>
           </div>
           <span class="etapa-val" style="color:#6A1B9A">92,6%</span>
         </div>
-        <div style="margin-top:12px;padding:8px 10px;background:#E8F5E9;border-radius:6px;font-size:11px;color:#1B5E20;font-weight:500">
+      <div style="margin-top:12px;padding:8px 10px;background:#E8F5E9;border-radius:6px;font-size:11px;color:#1B5E20;font-weight:500">
           ✓ Todas as etapas acima de 90%
         </div>
-        <div class="source-tag">Fonte: INEP / QEdu · Censo Escolar 2024</div>
+      <div class="source-tag">Fonte: INEP / QEdu · Censo Escolar 2024</div>
       </div>
 
-      <!-- Taxa de Evasão -->
-      <div class="ind-card vermelho" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
-        <div class="ind-card-title">Taxa de Evasão / Abandono — 2024</div>
-        <div class="etapa-row">
+    <!-- Taxa de Evasão -->
+    <div class="ind-card vermelho" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
+      <div class="ind-card-title">Taxa de Evasão / Abandono — 2024</div>
+      <div class="etapa-row">
           <span class="etapa-label">Anos Iniciais</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-evas-ai" style="width:0%;background:#C62828"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-evas-ai" style="width:0%;background:#C62828"></div>
             </div>
-            <div class="etapa-sub">Meta: &lt;1%</div>
+          <div class="etapa-sub">Meta: &lt;1%</div>
           </div>
           <span class="etapa-val" style="color:#2E7D32">1,0%</span>
         </div>
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label">Anos Finais</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-evas-af" style="width:0%;background:#C62828"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-evas-af" style="width:0%;background:#C62828"></div>
             </div>
-            <div class="etapa-sub">Meta: &lt;2%</div>
+          <div class="etapa-sub">Meta: &lt;2%</div>
           </div>
           <span class="etapa-val" style="color:#F9A825">2,2%</span>
         </div>
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label">Ens. Médio</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-evas-em" style="width:0%;background:#C62828"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-evas-em" style="width:0%;background:#C62828"></div>
             </div>
-            <div class="etapa-sub">Meta: &lt;3%</div>
+          <div class="etapa-sub">Meta: &lt;3%</div>
           </div>
           <span class="etapa-val" style="color:#C62828">4,4%</span>
         </div>
-        <div style="margin-top:12px;padding:8px 10px;background:#FFEBEE;border-radius:6px;font-size:11px;color:#C62828;font-weight:500">
+      <div style="margin-top:12px;padding:8px 10px;background:#FFEBEE;border-radius:6px;font-size:11px;color:#C62828;font-weight:500">
           ⚠ Ensino Médio acima da meta
         </div>
-        <div class="source-tag">Fonte: INEP / QEdu · Censo Escolar 2024</div>
+      <div class="source-tag">Fonte: INEP / QEdu · Censo Escolar 2024</div>
       </div>
 
-      <!-- 4º card: Infraestrutura escolar -->
-      <div class="ind-card marrom" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
-        <div class="ind-card-title">Infraestrutura escolar — 2025</div>
+    <!-- 4º card: Infraestrutura escolar -->
+    <div class="ind-card marrom" style="background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.10)">
+      <div class="ind-card-title">Infraestrutura escolar — 2025</div>
 
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label" style="width:110px">Internet</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-infra-net" style="width:0%;background:#1565C0"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-infra-net" style="width:0%;background:#1565C0"></div>
             </div>
           </div>
           <span class="etapa-val" style="color:#1565C0">94,5%</span>
         </div>
 
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label" style="width:110px">Escolas c/ AEE</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-infra-aee" style="width:0%;background:#6A1B9A"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-infra-aee" style="width:0%;background:#6A1B9A"></div>
             </div>
           </div>
           <span class="etapa-val" style="color:#6A1B9A">50,7%</span>
         </div>
 
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label" style="width:110px">Transp. público</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-infra-bus" style="width:0%;background:#4E342E"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-infra-bus" style="width:0%;background:#4E342E"></div>
             </div>
           </div>
           <span class="etapa-val" style="color:#4E342E">54,2%</span>
         </div>
 
-        <div class="etapa-row">
+      <div class="etapa-row">
           <span class="etapa-label" style="width:110px">Ed. Especial</span>
-          <div class="etapa-bar-wrap">
-            <div class="etapa-bar-track">
-              <div class="etapa-bar-fill" id="bar-infra-ee" style="width:0%;background:#F9A825"></div>
+        <div class="etapa-bar-wrap">
+          <div class="etapa-bar-track">
+            <div class="etapa-bar-fill" id="bar-infra-ee" style="width:0%;background:#F9A825"></div>
             </div>
-            <div class="etapa-sub">22.898 alunos · +20,4% vs 2024</div>
+          <div class="etapa-sub">22.898 alunos · +20,4% vs 2024</div>
           </div>
           <span class="etapa-val" style="color:#7B5800">+20%</span>
         </div>
 
-        <div class="source-tag">Fonte: Censo Escolar 2025 / INEP · MPRO</div>
+      <div class="source-tag">Fonte: Censo Escolar 2025 / INEP · MPRO</div>
       </div>
 
-    </div><!-- /ind-g4 -->
+    
+
+  </div><!-- /kpis-col -->
+
+  <!-- LINHA INFERIOR: análise + tabela -->
+  <div class="bottom-row">
+
+    
 
     <!-- NOVOS GRÁFICOS: meia-rosca + barras verticais -->
     <div class="ind-g2" style="margin-bottom:20px">
@@ -1147,6 +1154,12 @@ window.addEventListener('DOMContentLoaded', function() {
   initMap();
   renderizarDonutAdesao();
   renderizarBarrasTop();
+
+  // Recalcular tamanho do mapa após o layout (grid) definir a altura real
+  setTimeout(function() { if (map) map.invalidateSize(); }, 200);
+  window.addEventListener('resize', function() {
+    if (map) map.invalidateSize();
+  });
 
   // Animar barras de aprovação e evasão após 600ms
   setTimeout(function() {
