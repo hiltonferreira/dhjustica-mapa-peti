@@ -137,25 +137,38 @@ body{font-family:'Sora',sans-serif;background:#F4F6F4;color:#263238}
   border-radius:6px;font-size:11px;line-height:1.4;color:#455A64}
 
 /* TABELA */
-.tabela-wrap{max-width:1200px;margin:0 auto 32px;padding:0 20px}
+.tabela-wrap{max-width:1400px;margin:0 auto 32px;padding:0 20px}
 .tabela-card{background:#fff;border-radius:14px;
   box-shadow:0 2px 12px rgba(0,0,0,0.07);overflow:hidden}
 .tabela-header{padding:16px 20px;border-bottom:1px solid #EEE;
-  display:flex;justify-content:space-between;align-items:center}
-.tabela-titulo{font-size:13px;font-weight:600;color:#263238}
-.tabela-sub{font-size:11px;color:#90A4AE}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{background:#1B5E20;color:#fff;padding:9px 12px;text-align:left;
-   font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:0.4px}
-td{padding:8px 12px;border-bottom:1px solid #F5F5F5;color:#263238}
-tr:nth-child(even) td{background:#FAFAFA}
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tabela-titulo{font-size:14px;font-weight:700;color:#263238}
+.tabela-sub{font-size:11px;color:#90A4AE;margin-top:2px}
+.tabela-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:1050px}
+th{background:#1B5E20;color:#fff;padding:10px 10px;text-align:left;
+   font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.3px;
+   white-space:nowrap;position:sticky;top:0;vertical-align:middle}
+td{padding:9px 10px;border-bottom:1px solid #F0F0F0;color:#263238;vertical-align:middle}
+/* larguras por coluna */
+th:nth-child(1),td:nth-child(1){min-width:150px}
+th:nth-child(3),td:nth-child(3),
+th:nth-child(4),td:nth-child(4){min-width:110px}
+th:nth-child(7),td:nth-child(7){min-width:130px}
+th:nth-child(8),td:nth-child(8){min-width:150px;white-space:normal;line-height:1.35}
+th:nth-child(9),td:nth-child(9),
+th:nth-child(10),td:nth-child(10){text-align:center}
+td:nth-child(9),td:nth-child(10){text-align:center}
+tr:nth-child(even) td{background:#FAFBFA}
 tr:hover td{background:#E8F5E9}
 tr.selecionada td{background:#C8E6C9!important;font-weight:500}
 tr[data-mun]{cursor:pointer}
+th[onclick]{cursor:pointer;user-select:none}
 th.ord-asc::after{content:' ↑';color:#A5D6A7}
 th.ord-desc::after{content:' ↓';color:#A5D6A7}
-.chip{display:inline-block;padding:2px 7px;border-radius:10px;
-  font-size:10px;font-weight:600;white-space:nowrap}
+.chip{display:inline-block;padding:3px 8px;border-radius:10px;
+  font-size:10px;font-weight:600;white-space:nowrap;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis}
 .chip.sim{background:#E8F5E9;color:#1B5E20}
 .chip.nao{background:#FFEBEE;color:#C62828}
 .chip.alerta{background:#FFF8E1;color:#B26A00}
@@ -165,10 +178,11 @@ th.ord-desc::after{content:' ↓';color:#A5D6A7}
 
 /* RODAPE */
 footer{
-  background:#263238;color:rgba(255,255,255,0.5);
-  padding:20px 28px;font-size:11px;text-align:center;line-height:1.8
+  background:#263238;color:rgba(255,255,255,0.55);
+  padding:24px 28px;font-size:11.5px;text-align:center;line-height:1.9;
+  margin-top:8px
 }
-footer strong{color:rgba(255,255,255,0.8)}
+footer strong{color:rgba(255,255,255,0.85);font-weight:600}
 
 /* LABELS DOS MUNICÍPIOS */
 .mun-label {
@@ -730,45 +744,46 @@ footer strong{color:rgba(255,255,255,0.8)}
 
     </div><!-- /gráficos meia-rosca + barras -->
 
-    <!-- TABELA -->
-    <div class="tabela-wrap" style="padding:0;margin-bottom:24px">
+  </div><!-- /bottom-row -->
+</div><!-- /main-layout -->
+
+<!-- TABELA -->
+<div class="tabela-wrap">
   <div class="tabela-card">
     <div class="tabela-header">
       <div>
-        <div class="tabela-titulo">Municípios de Rondônia — Dados ETI Ciclo 2024/25</div>
-        <div class="tabela-sub">Clique no cabeçalho para <strong>ordenar</strong> · Clique na linha para <strong>destacar no mapa</strong> no mapa</div>
+        <div class="tabela-titulo">Municípios de Rondônia — Monitoramento PETI · Portaria 65/2025</div>
+        <div class="tabela-sub">Clique no cabeçalho para <strong>ordenar</strong> · clique na linha para <strong>destacar no mapa</strong></div>
       </div>
     </div>
-    <div style="overflow-x:auto">
+    <div class="tabela-scroll">
       <table id="tabela">
         <thead>
           <tr>
-            <th onclick="ordenar('nome')" style="cursor:pointer">Município ↕</th>
-            <th onclick="ordenar('adesao')" style="cursor:pointer">Adesão ↕</th>
-            <th onclick="ordenar('pactuadas')" style="cursor:pointer">Matr. Pactuadas ↕</th>
-            <th onclick="ordenar('declaradas')" style="cursor:pointer">Matr. Declaradas ↕</th>
-            <th onclick="ordenar('formacao')" style="cursor:pointer">Formação ↕</th>
-            <th onclick="ordenar('politica')" style="cursor:pointer">Política Local ↕</th>
-            <th onclick="ordenar('ciclo1')" style="cursor:pointer">Ciclo 1 ↕</th>
-            <th onclick="ordenar('ciclo2')" style="cursor:pointer">Ciclo 2 ↕</th>
-            <th onclick="ordenar('politicaEti')" style="cursor:pointer">Política ETI ↕</th>
-            <th onclick="ordenar('norma')" style="cursor:pointer">Norma ↕</th>
-            <th onclick="ordenar('portaria605')" style="cursor:pointer">Portaria 605 ↕</th>
+            <th onclick="ordenar('nome')">Município ↕</th>
+            <th onclick="ordenar('adesao')">Adesão ↕</th>
+            <th onclick="ordenar('pactuadas')">Matr. Pactuadas ↕</th>
+            <th onclick="ordenar('declaradas')">Matr. Declaradas ↕</th>
+            <th onclick="ordenar('formacao')">Formação ↕</th>
+            <th onclick="ordenar('politica')">Política Local ↕</th>
+            <th onclick="ordenar('ciclo1')">Ciclo 1 ↕</th>
+            <th onclick="ordenar('ciclo2')">Ciclo 2 ↕</th>
+            <th onclick="ordenar('politicaEti')">Política ETI ↕</th>
+            <th onclick="ordenar('norma')">Norma ↕</th>
+            <th onclick="ordenar('portaria605')">Portaria 605 ↕</th>
           </tr>
         </thead>
         <tbody id="tabelaBody"></tbody>
       </table>
     </div>
-    </div><!-- /tabela-wrap -->
-
-  </div><!-- /bottom-row -->
-</div><!-- /main-layout -->
+  </div>
+</div><!-- /tabela-wrap -->
 
 <!-- RODAPE -->
 <footer>
-  <strong>Mapa ETI Rondônia</strong> · Programa Escola em Tempo Integral · Ciclo 2024/2025<br>
+  <strong>Mapa ETI Rondônia</strong> · Programa Escola em Tempo Integral · Ciclos 2024/2025<br>
   <strong>Profa. Dra. Aparecida Luzia Alzira Zuin</strong> · DHJUS/UNIR<br>
-  Dados: MEC/COGEITI · Ciclo 2024/25 · Atualizado: Abril/2026
+  Fonte: Monitoramento MEC · Portaria nº 65/2025 e Portaria nº 605/2025 · Censo Escolar/INEP 2024 · Atualizado: Agosto/2026
 </footer>
 
 <script>
