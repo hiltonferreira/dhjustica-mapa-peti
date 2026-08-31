@@ -862,18 +862,18 @@ function getCor(props, modo) {
   if (modo === 'pactuadas') {
     const v = props.pactuadas || 0;
     if (v === 0)    return '#ECEFF1';
-    if (v < 50)     return '#C8E6C9';
-    if (v < 150)    return '#66BB6A';
-    if (v < 400)    return '#2E7D32';
-    return '#1B5E20';
+    if (v < 50)     return '#42A5F5';
+    if (v < 150)    return '#26A69A';
+    if (v < 400)    return '#FFA726';
+    return '#7E57C2';
   }
   if (modo === 'declaradas') {
     const v = props.declaradas || 0;
     if (v === 0)    return '#ECEFF1';
-    if (v < 50)     return '#C8E6C9';
-    if (v < 150)    return '#66BB6A';
-    if (v < 400)    return '#2E7D32';
-    return '#1B5E20';
+    if (v < 50)     return '#42A5F5';
+    if (v < 150)    return '#26A69A';
+    if (v < 400)    return '#FFA726';
+    return '#7E57C2';
   }
   if (modo === 'formacao') {
     return props.formacao === 'Sim' ? '#1565C0' : '#BDBDBD';
@@ -886,8 +886,8 @@ function getCor(props, modo) {
 
 const LEGENDAS = {
   adesao:     [{cor:'#2E7D32',txt:'Com adesão ETI'},{cor:'#BDBDBD',txt:'Sem adesão'}],
-  pactuadas:  [{cor:'#ECEFF1',txt:'0'},{cor:'#C8E6C9',txt:'1–49'},{cor:'#66BB6A',txt:'50–149'},{cor:'#2E7D32',txt:'150–399'},{cor:'#1B5E20',txt:'400+'}],
-  declaradas: [{cor:'#ECEFF1',txt:'0'},{cor:'#C8E6C9',txt:'1–49'},{cor:'#66BB6A',txt:'50–149'},{cor:'#2E7D32',txt:'150–399'},{cor:'#1B5E20',txt:'400+'}],
+  pactuadas:  [{cor:'#ECEFF1',txt:'0'},{cor:'#42A5F5',txt:'1–49'},{cor:'#26A69A',txt:'50–149'},{cor:'#FFA726',txt:'150–399'},{cor:'#7E57C2',txt:'400+'}],
+  declaradas: [{cor:'#ECEFF1',txt:'0'},{cor:'#42A5F5',txt:'1–49'},{cor:'#26A69A',txt:'50–149'},{cor:'#FFA726',txt:'150–399'},{cor:'#7E57C2',txt:'400+'}],
   formacao:   [{cor:'#1565C0',txt:'Participa da formação'},{cor:'#BDBDBD',txt:'Não participa'}],
   politica:   [{cor:'#6A1B9A',txt:'Com política local'},{cor:'#BDBDBD',txt:'Sem política local'}],
 };
